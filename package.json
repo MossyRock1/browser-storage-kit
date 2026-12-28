@@ -1,0 +1,58 @@
+{
+	"name": "browser-storage-kit",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Typed wrappers for IndexedDB and Web Storage",
+	"keywords": [
+		"indexeddb",
+		"localstorage",
+		"sessionstorage",
+		"storage",
+		"browser",
+		"typescript"
+	],
+	"license": "MIT",
+	"author": "MossyRock1",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MossyRock1/browser-storage-kit.git"
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./indexeddb": {
+			"types": "./dist/indexedDB.d.ts",
+			"default": "./dist/indexeddb.js"
+		},
+		"./webstorage": {
+			"types": "./dist/webStorage.d.ts",
+			"default": "./dist/webstorage.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"types": "./dist/index.d.ts",
+	"scripts": {
+		"playground": "vite playground",
+		"build": "vite build && tsc -p tsconfig.build.json",
+		"typecheck": "tsc",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"format": "prettier . --write",
+		"format:check": "prettier . --check"
+	},
+	"devDependencies": {
+		"@vitest/browser-playwright": "^5.1.2",
+		"playwright": "^1.66.1",
+		"prettier": "^3.6.0",
+		"typescript": "~6.0.2",
+		"vite": "^8.1.1",
+		"vitest": "^5.1.2"
+	}
+}
