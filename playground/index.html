@@ -5,13 +5,253 @@
 		<meta
 			name="viewport"
 			content="width=device-width, initial-scale=1.0" />
-		<title>Browser-Storage-Kit</title>
+		<title>Browser Storage Kit</title>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
 		<link
 			rel="stylesheet"
 			href="./style.css" />
 	</head>
-	<body>
-		<h1>Playground</h1>
+
+	<body class="bg-page text-ink pb-20">
+		<!-- Header -->
+		<div class="card flex items-center justify-between sticky mb-4">
+			<h1 class="self-start m-0">User Database</h1>
+			<button
+				data-feature="theme"
+				aria-label="toggle the theme"
+				class="btn">
+				<i
+					aria-hidden="true"
+					class="fa-solid fa-moon dark:hidden!"></i>
+				<i
+					aria-hidden="true"
+					class="fa-solid fa-sun hidden! dark:inline-block!"></i>
+			</button>
+		</div>
+
+		<!-- Add User -->
+		<form
+			data-feature="user-creation"
+			class="card mx-4 mb-4">
+			<h2>User Creation</h2>
+			<!-- Fields -->
+			<div
+				data-feature="fields"
+				class="flex flex-wrap gap-4 mb-4">
+				<!-- fields are added here -->
+			</div>
+			<!-- Skills -->
+			<fieldset class="mb-4">
+				<legend class="mb-1">Skills</legend>
+				<div
+					data-feature="skills"
+					class="flex flex-wrap gap-2">
+					<!-- custom skill chips are added here-->
+					<button
+						data-ref="btn-add"
+						aria-label="add a skill"
+						type="button"
+						class="chip">
+						<i
+							aria-hidden="true"
+							class="fa-solid fa-plus"></i>
+					</button>
+					<div
+						data-feature="custom"
+						hidden
+						class="chip flex items-center gap-1">
+						<input
+							data-ref="ipt"
+							aria-label="new skill"
+							type="text"
+							class="w-28 outline-none" />
+						<button
+							data-ref="btn-confirm"
+							aria-label="confirm skill"
+							type="button"
+							class="size-6">
+							<i
+								aria-hidden="true"
+								class="fa-solid fa-check"></i>
+						</button>
+					</div>
+				</div>
+			</fieldset>
+			<button
+				type="submit"
+				class="btn">
+				Add
+			</button>
+		</form>
+
+		<!-- Search -->
+		<form
+			data-feature="user-search"
+			class="card mx-4 mb-4">
+			<h2>Search</h2>
+			<!-- Fields -->
+			<div class="flex flex-wrap gap-4 mb-4">
+				<div
+					data-feature="fields"
+					class="contents">
+					<!-- text fields are added here -->
+				</div>
+				<div class="flex flex-wrap gap-4">
+					<label class="field">
+						ID from
+						<input
+							name="id-from"
+							type="number"
+							value="1"
+							min="1"
+							class="input w-24" />
+					</label>
+					<label class="field">
+						ID to
+						<input
+							name="id-to"
+							type="number"
+							min="0"
+							class="input w-24" />
+					</label>
+					<label class="field">
+						Age from
+						<input
+							name="age-from"
+							type="number"
+							value="0"
+							min="0"
+							class="input w-24" />
+					</label>
+					<label class="field">
+						Age to
+						<input
+							name="age-to"
+							type="number"
+							min="0"
+							class="input w-24" />
+					</label>
+				</div>
+			</div>
+			<div class="flex flex-wrap gap-4 mb-4">
+				<label class="field">
+					Sort by
+					<select
+						name="sort"
+						class="input">
+						<option value="id">ID</option>
+						<option value="name">Name</option>
+						<option value="city">City</option>
+						<option value="age">Age</option>
+						<option value="email">Email</option>
+					</select>
+				</label>
+				<label class="field">
+					Limit
+					<input
+						name="limit"
+						type="number"
+						min="1"
+						class="input w-24" />
+				</label>
+			</div>
+			<button
+				type="submit"
+				class="btn">
+				Search
+			</button>
+		</form>
+
+		<!-- Table -->
+		<form
+			data-feature="user-table"
+			class="card mx-4 mb-4 overflow-x-auto">
+			<h2>Users</h2>
+			<table>
+				<thead>
+					<tr data-ref="ctn-headers">
+						<!-- headers are added here -->
+					</tr>
+				</thead>
+				<tbody data-ref="ctn-rows">
+					<!-- users are added here -->
+				</tbody>
+			</table>
+			<p
+				data-ref="txt-empty"
+				hidden
+				class="mt-2 text-muted">
+				No users found.
+			</p>
+			<div
+				data-feature="paging"
+				hidden
+				class="mt-4 flex items-center gap-2">
+				<button
+					data-ref="btn-previous"
+					title="previous page"
+					type="button"
+					class="btn-icon">
+					<i
+						aria-hidden="true"
+						class="fa-solid fa-chevron-left"></i>
+				</button>
+				<span
+					data-ref="txt-page"
+					aria-live="polite">
+					<!-- page number is added here -->
+				</span>
+				<button
+					data-ref="btn-next"
+					title="next page"
+					type="button"
+					class="btn-icon">
+					<i
+						aria-hidden="true"
+						class="fa-solid fa-chevron-right"></i>
+				</button>
+			</div>
+		</form>
+
+		<!-- Database -->
+		<div
+			data-feature="database-tools"
+			class="card mx-4 mb-4">
+			<h2 class="mb-0">Database</h2>
+			<p
+				data-ref="txt-version"
+				class="mb-4 text-muted">
+				<!-- version is added here -->
+			</p>
+			<div class="flex flex-wrap gap-2">
+				<button
+					data-ref="btn-samples"
+					type="button"
+					class="btn">
+					Add samples
+				</button>
+				<button
+					data-ref="btn-clear"
+					type="button"
+					class="btn btn-danger">
+					Clear
+				</button>
+				<button
+					data-ref="btn-delete"
+					type="button"
+					class="btn btn-danger">
+					Delete database
+				</button>
+			</div>
+		</div>
+
+		<!-- Message, always visible at the bottom -->
+		<p
+			data-feature="message"
+			role="status"
+			class="card fixed right-4 bottom-4 shadow-lg empty:invisible"></p>
 
 		<script
 			type="module"

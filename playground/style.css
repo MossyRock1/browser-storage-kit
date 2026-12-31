@@ -1,3 +1,92 @@
+@import "tailwindcss";
+
 body {
 	font-family: system-ui, sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 3. colors */
+@theme {
+	--color-page: #f1f5f9;
+	--color-surface: #ffffff;
+	--color-line: #cbd5e1;
+	--color-ink: #0f172a;
+	--color-muted: #475569;
+	--color-brand: #eb630c;
+	--color-on-brand: #0f172a; /* text on brand, same in both modes */
+	--color-danger: #b91c1c;
+	--color-success: #15803d;
+}
+
+/* the same names, other values in dark mode */
+@layer base {
+	button {
+		@apply cursor-pointer transition;
+		@apply hover:opacity-90;
+		@apply disabled:opacity-50;
+	}
+	h1 {
+		@apply text-3xl font-bold mb-4;
+	}
+	h2 {
+		@apply text-2xl font-medium mb-2;
+	}
+	h3 {
+		@apply text-xl;
+	}
+	table {
+		@apply w-full text-left;
+	}
+	th,
+	td {
+		@apply border-b border-line py-1.5 pr-4;
+	}
+
+	.dark {
+		--color-page: #0f172a;
+		--color-surface: #1e293b;
+		--color-line: #475569;
+		--color-ink: #f1f5f9;
+		--color-muted: #94a3b8;
+		--color-danger: #f87171;
+		--color-success: #4ade80;
+	}
+}
+
+/* 4. reusable classes */
+@layer components {
+	.btn {
+		@apply rounded-md bg-brand px-3 py-1.5 text-on-brand;
+	}
+
+	/* button that deletes a lot */
+	.btn-danger {
+		@apply border border-danger bg-surface text-danger;
+	}
+
+	/* small button that only shows an icon */
+	.btn-icon {
+		@apply size-8 rounded-md hover:bg-page;
+	}
+
+	.input {
+		@apply rounded-md border border-line bg-surface px-2 py-1;
+	}
+
+	/* label with its input below */
+	.field {
+		@apply flex flex-col gap-1;
+	}
+
+	/* checkbox that looks like a small button */
+	.chip {
+		@apply cursor-pointer rounded-full border border-line bg-surface px-3 py-1;
+		@apply has-checked:border-brand has-checked:bg-brand has-checked:text-on-brand;
+		@apply has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink;
+	}
+
+	.card {
+		@apply rounded-md border border-line bg-surface p-4;
+	}
 }
