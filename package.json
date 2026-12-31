@@ -1,6 +1,6 @@
 {
 	"name": "browser-storage-kit",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"type": "module",
 	"description": "Typed wrappers for IndexedDB and Web Storage",
 	"keywords": [
