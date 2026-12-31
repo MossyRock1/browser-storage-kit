@@ -6,6 +6,12 @@ Typed wrappers for IndexedDB and Web Storage.
 - **Typed queries:** search, sort and limit records by any field.
 - **Records are plain objects:** the key lives inside the record.
 
+## Install
+
+```bash
+npm install browser-storage-kit
+```
+
 ## Import
 
 Import both classes from the package, or only the one you need:
