@@ -1,5 +1,7 @@
 # browser-storage-kit
 
+[![npm](https://img.shields.io/npm/v/browser-storage-kit)](https://www.npmjs.com/package/browser-storage-kit)
+
 Typed wrappers for IndexedDB and Web Storage.
 
 - **No version numbers:** new stores and indexes are added automatically.
