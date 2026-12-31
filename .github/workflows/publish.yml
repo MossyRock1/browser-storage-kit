@@ -1,0 +1,25 @@
+name: Publish
+
+on:
+    release:
+        types: [published]
+
+permissions:
+    contents: read
+    # proves to npm that the package comes from this repo, no token needed
+    id-token: write
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  # npm 11.15 or newer is required, Node 22 comes with npm 10
+                  node-version: 24
+                  registry-url: https://registry.npmjs.org
+            - run: npm ci
+            # runs all checks and the build first, has to be approved on npm afterwards
+            - run: npm stage publish
